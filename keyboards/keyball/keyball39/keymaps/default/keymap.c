@@ -29,6 +29,7 @@ enum layers {
     _SYMB,
     _NUM,
     _HUN,
+	_LCK,
 };
 
 // Aliases for readability
@@ -38,6 +39,8 @@ enum layers {
 #define SYMB     MO(_SYMB)
 #define NUM      MO(_NUM)
 #define HUN      MO(_HUN)
+#define LCK      MO(_LCK)
+
 
 // ******** BASE *************
 // Left-hand home row mods
@@ -53,6 +56,7 @@ enum layers {
 #define ALT_L   LALT_T(KC_L)
 #define GUI_P   RGUI_T(KC_P)
 #define RALT_O  RALT_T(KC_O)
+#define LCK_H   LT(LCK, KC_H)
 
 //********* NAV *************
 // Left-hand home row mods
@@ -100,6 +104,14 @@ enum layers {
 #define UC_PSTE LCTL(KC_V)
 #define UC_CUT  LCTL(KC_X)
 #define UC_OSFT OSM(MOD_LSFT)
+#define UC_PSCR LGUI(LSFT(KC_S))
+
+//******** LOCK **********
+#define LNAV     TT(_NAV)
+#define LFUN     TT(_FUN)
+#define LSYMB    TT(_SYMB)
+#define LNUM     TT(_NUM)
+#define LHUN     TT(_HUN)
 
 const key_override_t kcbkspc_key_override = ko_make_basic(MOD_MASK_SHIFT, KC_BACKSPACE,  KC_DEL);   // backspace
 const key_override_t kcbkspc2_key_override = ko_make_basic(MOD_MASK_SHIFT, BSPC_HUN,  KC_DEL);   // backspace
@@ -136,7 +148,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //  *                 |      | RALT |      |      |      |                                               |      |      |      | RALT |      |      
 //  *                 |------+------+------+------+------|                                               |------+------+------+------+------|
 //  *                 |   A  |   S  |   D  |   F  |   G  |                                               |   H  |   J  |   K  |   L  |  P   |
-//  *                 |  GUI | LALT | LCTL | LSFT |      |                                               |      | LSFT | LCTL |  ALT |  GUI |
+//  *                 |  GUI | LALT | LCTL | LSFT |      |                                               | LOCK | LSFT | LCTL |  ALT |  GUI |
 //  *                 |------+------+------+------+------|                                               |------+------+------+------+------|
 //  *                 |   Z  |   X  |   C  |   V  |   B  |                                               |   N  |   M  |  , < |  . > |  Q   |
 //  *                 |      |      |      |      |      |                                               |      |      |      |      |      |
@@ -147,7 +159,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //  */
     [_BASE] = LAYOUT(
                KC_Q   , RALT_W , KC_E   , KC_R   , KC_T   ,                                        KC_Y   , KC_U   , KC_I   , RALT_O , KC_P,
-               GUI_A  , ALT_S  , CTL_D  , SFT_F  , KC_G   ,                                        KC_H   , SFT_J  , CTL_K  , ALT_L  , GUI_P,
+               GUI_A  , ALT_S  , CTL_D  , SFT_F  , KC_G   ,                                        LCK_H  , SFT_J  , CTL_K  , ALT_L  , GUI_P,
                KC_Z   , KC_X   , KC_C   , KC_V   , KC_B   ,                                        KC_N   , KC_M   , KC_COMM, KC_DOT , KC_Q,
                KC_BTN2, KC_BTN3, KC_BTN1, FUN    , SPC_NAV, TAB_SYM,                      NUM    , BSPC_HUN, QK_REBOOT
     ),
@@ -193,7 +205,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //  *                                      `--------------------'                                 `-------------'
 //  */
      [_FUN] = LAYOUT(
-                _______, _______, _______, KC_PSCR, _______,                                        KC_MUTE, KC_VOLD, KC_VOLU, KC_F15, _______,
+                _______, _______, _______, UC_PSCR, _______,                                        KC_MUTE, KC_VOLD, KC_VOLU, KC_F15, _______,
                 GUI_F1 , ALT_F2 , CTL_F3 , SFT_F4 , KC_F5  ,                                        KC_F6  , SFT_F7 , CTL_F8 , ALT_F9 , GUI_F10,
                 _______, KC_F10	, KC_F11 , KC_F12 , _______,                                        KC_MPLY, KC_MPRV, KC_MNXT, KC_F13 , KC_F14,
                 _______, _______, _______, _______, _______, _______,                      _______, _______, _______
@@ -271,6 +283,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                HU_AACU, HU_ODIA, HU_IACU, HU_UDIA, _______,                                        _______, _______, _______, _______, _______,
                _______, HU_ODAC, _______, HU_UDAC, _______,                                        _______, _______, _______, _______, _______,
                _______, _______, _______, _______, _______, _______,                     _______ , _______, _______
+    ),
+	
+// /*
+//  * Lock Layer
+//  *
+//  *                 ,----------------------------------.                                               ,----------------------------------.
+//  *                 |      |      |      |      |      |                                               |      |      |      |      |      |      
+//  *                 |      |      |      |      |      |                                               |      |      |      |      |      |      
+//  *                 |------+------+------+------+------|                                               |------+------+------+------+------|
+//  *                 |      |      |      |      |      |                                               |******|      |      |      |      |
+//  *                 |      |      |      |      |      |                                               |******      |      |      |      |      |
+//  *                 |------+------+------+------+------|                                               |------+------+------+------+------|
+//  *                 |      |      |      |      |      |                                               |      |      |      |      |      |
+//  *                 |      |      |      |      |      |                                               |      |      |      |      |      |
+//  *                 `---------------------------+------+------.                                 ,------+------+---------------------------'
+//  *                                      | LOCK | LOCK | LOCK |                                 | LOCK | LOCK |
+//  *                                      |  FUN |  NAV | SYMB |                                 |  NUM | HUN  |
+//  *                                      `--------------------'                                 `-------------'
+//  */
+    [_LCK] = LAYOUT(
+               _______, _______, _______, _______, _______,                                        _______, _______, _______, _______, _______,
+               _______, _______, _______, _______, _______,                                        _______, _______, _______, _______, _______,
+               _______, _______, _______, _______, _______,                                        _______, _______, _______, _______, _______,
+               _______, _______, _______, LFUN   , LNAV   , LSYMB  ,                     LNUM    , LHUN   , _______
     ),
 };
 // clang-format on

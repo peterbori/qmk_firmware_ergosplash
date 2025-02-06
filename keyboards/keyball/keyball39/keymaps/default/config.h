@@ -33,3 +33,5 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //#define AUTO_MOUSE_DEFAULT_LAYER 1
 
 //#define SPLIT_USB_TIMEOUT 2500
+
+#define TAPPING_TOGGLE 1
