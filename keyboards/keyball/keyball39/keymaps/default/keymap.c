@@ -21,6 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "quantum.h"
 
 #include "keymap_hungarian.h"
+#include "os_detection.h"
 
 enum layers {
     _BASE = 0,
@@ -114,12 +115,20 @@ enum layers {
 #define LHUN     TT(_HUN)
 
 const key_override_t kcbkspc_key_override = ko_make_basic(MOD_MASK_SHIFT, KC_BACKSPACE,  KC_DEL);   // backspace
-const key_override_t kcbkspc2_key_override = ko_make_basic(MOD_MASK_SHIFT, BSPC_HUN,  KC_DEL);   // backspace
+const key_override_t kcbkspc2_key_override = ko_make_basic(MOD_MASK_SHIFT, BSPC_HUN,  KC_DEL);      // backspace
+const key_override_t maclock_key_override = ko_make_basic(MOD_MASK_CTRL, KC_L, LGUI(LCTL(KC_Q)));  // lock mac with WIN+L
 
-const key_override_t** key_overrides = (const key_override_t*[]){
-	&kcbkspc_key_override,
-	&kcbkspc2_key_override,
-    NULL
+const key_override_t *key_overrides_mac[] = {
+    &kcbkspc_key_override,
+    &kcbkspc2_key_override,
+    &maclock_key_override,
+    NULL // Null-terminated array
+};
+
+const key_override_t *key_overrides_other[] = {
+    &kcbkspc_key_override,
+    &kcbkspc2_key_override,
+    NULL // Null-terminated array
 };
 
 enum custom_keycodes {
@@ -339,6 +348,16 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
             return TAPPING_TERM + 150;
         default:
             return TAPPING_TERM;
+    }
+}
+
+void matrix_init_user(void) {
+    os_variant_t detected_os = detected_host_os();
+
+    if (detected_os == OS_MACOS) {
+        key_overrides = key_overrides_mac;
+    } else {
+        key_overrides = key_overrides_other;
     }
 }
 
